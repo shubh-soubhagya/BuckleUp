@@ -1,5 +1,5 @@
 module.exports = (err, req, res, next) => {
-  console.error(err.stack);
+  console.error("ERROR MIDDLEWARE:", err);
 
   res.status(err.statusCode || 500).json({
     success: false,

@@ -14,21 +14,54 @@ exports.createTest = async (req, res) => {
   }
 };
 
+// exports.addQuestion = async (req, res) => {
+//   try {
+//     const question = await Question.create({
+//       testId: req.body.testId,
+//       questionText: req.body.questionText,
+//       imageUrl: req.file ? req.file.path : null,
+//       options: req.body.options,
+//       correctOptionIndex: req.body.correctOptionIndex,
+//     });
+
+//     sendResponse(res, 201, true, "Question added", question);
+//   } catch (error) {
+//     sendResponse(res, 500, false, error.message);
+//   }
+// };
+
 exports.addQuestion = async (req, res) => {
   try {
+    console.log("REQ BODY:", req.body);
+    console.log("REQ FILE:", req.file);
+
+    const { testId, questionText, correctOptionIndex } = req.body;
+
+    if (!testId || !questionText || !req.body.options) {
+      return res.status(400).json({ message: "Missing fields" });
+    }
+
+    const options = JSON.parse(req.body.options);
+
     const question = await Question.create({
-      testId: req.body.testId,
-      questionText: req.body.questionText,
+      testId,
+      questionText,
       imageUrl: req.file ? req.file.path : null,
-      options: req.body.options,
-      correctOptionIndex: req.body.correctOptionIndex,
+      options,
+      correctOptionIndex: Number(correctOptionIndex),
     });
 
-    sendResponse(res, 201, true, "Question added", question);
-  } catch (error) {
-    sendResponse(res, 500, false, error.message);
+    return res.status(201).json({
+      success: true,
+      message: "Question added successfully",
+      data: question,
+    });
+  } catch (err) {
+    console.error("ADD QUESTION ERROR:", err);
+    return res.status(500).json({ message: err.message });
   }
 };
+
 
 exports.submitTest = async (req, res) => {
   try {

@@ -6,6 +6,7 @@ const adminRoutes = require("./routes/admin.routes");
 const courseRoutes = require("./routes/course.routes");
 const testRoutes = require("./routes/test.routes");
 const studentRoutes = require("./routes/student.routes");
+const errorMiddleware = require("./middleware/error.middleware");
 
 const app = express();
 
@@ -22,4 +23,5 @@ app.get("/", (req, res) => {
   res.send("API is running");
 });
 
+app.use(errorMiddleware);
 module.exports = app;

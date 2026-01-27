@@ -19,4 +19,12 @@ router.put(
   adminController.allowRetake
 );
 
+router.delete(
+  "/module/:moduleId",
+  authMiddleware,
+  isAdmin,
+  adminController.deleteModule
+);
+
+
 module.exports = router;
